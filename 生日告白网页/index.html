@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>专属生辰｜致解婷涵</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --main-color: #b6286b;
+      --light-color: #ff98bf;
+      --bg-gradient-1: #fff0f8;
+      --bg-gradient-2: #f9e1f6;
+      --bg-gradient-3: #ffe0ec;
+      --glass-bg: rgba(255, 255, 255, 0.24);
+      --glass-border: rgba(255, 255, 255, 0.4);
+      --shadow-soft: 0 8px 32px rgba(182, 40, 107, 0.1);
+      --shadow-deep: 0 12px 48px rgba(182, 40, 107, 0.18);
+      --transition-base: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background: linear-gradient(165deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 28%, var(--bg-gradient-3) 55%, #ffd2dd 80%, #ffc6d6 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #1d1d1f;
+      position: relative;
+      opacity: 0;
+      animation: pageEnterMain 1.2s ease-out forwards;
+    }
+
+    /* 全局流光背景 */
+    .shimmer {
+      position: fixed;
+      top: 0;
+      left: -150%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+      animation: bgShimmer 14s linear infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+    @keyframes bgShimmer {
+      0% { left: -150%; }
+      100% { left: 150%; }
+    }
+
+    /* 鼠标柔光 */
+    .cursor-glow {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,180,210,0.28) 0%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    /* 星光粒子 */
+    .star {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #fff, 0 0 18px #ffcce0;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: 1;
+      animation: starFloat linear infinite;
+    }
+    @keyframes starFloat {
+      0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translateY(-12vh) translateX(80px); opacity: 0; }
+    }
+
+    /* 花瓣飘落 */
+    .petal {
+      position: fixed;
+      color: var(--light-color);
+      opacity: 0.75;
+      z-index: 1;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg) translateX(0); }
+      100% { transform: translateY(100vh) rotate(400deg) translateX(40px); }
+    }
+
+    /* 页面入场动画 */
+    @keyframes pageEnterMain {
+      0% {
+        opacity: 0;
+        transform: scale(0.96) translateY(30px);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    /* 加载层 毛绒+毛玻璃 */
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(255, 235, 242, 0.22);
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+      opacity: 1;
+      transform: scale(1);
+      border-radius: 32px;
+      margin: 15px;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(255,255,255,0.5), 0 0 60px rgba(255, 170, 200, 0.18);
+      transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .loading.hide-anim {
+      opacity: 0;
+      transform: scale(1.2) translateY(-20px);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .loading-circle {
+      width: 64px;
+      height: 64px;
+      border: 4px solid rgba(255,185,218,0.35);
+      border-top-color: var(--main-color);
+      border-radius: 50%;
+      animation: rotateSpin 1s linear infinite;
+    }
+    @keyframes rotateSpin {
+      to { transform: rotate(360deg); }
+    }
+    .loading-text {
+      font-size: 23px;
+      color: var(--main-color);
+      margin-top: 22px;
+      animation: pulseBreath 1.6s infinite ease-in-out;
+    }
+    @keyframes pulseBreath {
+      0%,100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 55px 22px;
+      position: relative;
+      z-index: 2;
+      transition: var(--transition-base);
+    }
+    /* 打开二级页时主页面轻微缩放+模糊，强化层级 */
+    .container.page-blur {
+      transform: scale(0.96);
+      filter: blur(2px) brightness(0.95);
+      pointer-events: none;
+    }
+
+    /* 头部标题 */
+    .header {
+      text-align: center;
+      margin-bottom: 65px;
+      padding: 24px 16px;
+      border-radius: 24px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(45px) scale(0.96);
+      animation: headerSlideUp 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.4s;
+    }
+    @keyframes headerSlideUp {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .header h1 {
+      font-size: 50px;
+      letter-spacing: 7px;
+      text-shadow: 0 5px 18px rgba(182, 40, 107, 0.22);
+      margin-bottom: 16px;
+      background: linear-gradient(90deg,var(--main-color),#e967a1,#d85896);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .header p {
+      font-size: 20px;
+      color: #a42462;
+      opacity: 0.88;
+      letter-spacing: 1px;
+    }
+
+    /* 卡片通用样式 */
+    .card {
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 42px 38px;
+      margin-bottom: 42px;
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,0.45);
+      transition: var(--transition-base);
+      opacity: 0;
+      transform: translateY(40px) translateZ(0);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transition: left 0.7s ease;
+      pointer-events: none;
+    }
+    .card:hover::after {
+      left: 120%;
+    }
+    .card.active {
+      opacity: 1;
+      transform: translateY(0) translateZ(0);
+    }
+    .card:hover, .card:active {
+      transform: translateY(-10px) scale(1.015);
+      box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(255,255,255,0.55), 0 0 35px rgba(255,160,195,0.22);
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .card h2 {
+      color: var(--main-color);
+      font-size: 27px;
+      margin-bottom: 27px;
+      text-align: center;
+      position: relative;
+    }
+    .card h2::after {
+      content: "";
+      display: block;
+      width: 66px;
+      height: 3.5px;
+      background: linear-gradient(90deg,var(--light-color),#f0b8d8,#e89fc8);
+      margin: 12px auto 0;
+      border-radius: 4px;
+    }
+    .card p {
+      font-size: 17.5px;
+      line-height: 2.05;
+      color: #2c2c2e;
+      margin-bottom: 17px;
+    }
+
+    /* 倒计时面板 */
+    .countdown-wrap {
+      text-align: center;
+      margin-top: 22px;
+    }
+    .countdown-box {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .time-item {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 127, 178, 0.28);
+      border: 1px solid var(--glass-border);
+      color: #fff;
+      width: 88px;
+      height: 98px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(255,92,151,0.28);
+      transition: transform 0.28s ease;
+    }
+    .time-item:hover, .time-item:active {
+      transform: scale(1.07);
+      background: rgba(255, 127, 178, 0.38);
+    }
+    .time-num {
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.2;
+      animation: numBounce 0.85s ease-in-out infinite alternate;
+    }
+    @keyframes numBounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-4px); }
+    }
+    .time-text {
+      font-size: 14.5px;
+      margin-top: 5px;
+      opacity: 0.92;
+    }
+
+    /* 图片容器 */
+    .photo-wall {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .photo-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(4px);
+    }
+    .photo-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.7s ease;
+      z-index: 3;
+    }
+    .photo-box:hover::before {
+      left: 120%;
+    }
+    .photo-wall img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: all 0.42s ease;
+      display: block;
+    }
+    .photo-wall img:hover {
+      transform: scale(1.05) rotate(1.2deg);
+    }
+
+    .couple-pic-full {
+      width: 100%;
+      border-radius: 22px;
+      margin: 28px 0;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 5px 22px rgba(182, 40, 107, 0.13);
+      transition: transform 0.35s ease;
+    }
+    .couple-pic-full:hover {
+      transform: scale(1.025);
+    }
+
+    .timeline-item {
+      border-left: 3.5px solid rgba(255, 152, 191, 0.55);
+      padding-left: 28px;
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      background: linear-gradient(138deg,var(--main-color),#e75894);
+      border-radius: 50%;
+      position: absolute;
+      left: -8px;
+      top: 7px;
+      box-shadow: 0 0 12px rgba(182,40,107,0.35);
+    }
+    .timeline-item h4 {
+      color: var(--main-color);
+      font-size: 20px;
+      margin-bottom: 9px;
+    }
+
+    .love-text {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(255,255,255,0.2);
+      border: 1px solid var(--glass-border);
+      padding: 28px;
+      border-radius: 22px;
+      margin: 22px 0;
+    }
+
+    /* 全局悬浮按钮样式统一 */
+    .audio-float-btn, .back-main-btn, .jump-second-btn, .video-exit-btn {
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      outline: none;
+    }
+    .audio-float-btn:active, .back-main-btn:active, .jump-second-btn:active, .video-exit-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* 音乐按钮 */
+    .audio-float-btn {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 9998;
+      padding: 12px 22px;
+      font-size: 16px;
+      background: rgba(255, 127, 178, 0.33);
+      box-shadow: 0 6px 20px rgba(255, 92, 151, 0.3), inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    .audio-float-btn:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 127, 178, 0.43);
+    }
+
+    .end-sign {
+      text-align: right;
+      font-size: 19px;
+      color: var(--main-color);
+      font-weight: 500;
+      margin-top: 32px;
+    }
+
+    .bless-scroll {
+      margin-top: 22px;
+      padding: 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255,255,255,0.18);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+    }
+
+    /* 跳转二级页按钮 */
+    .jump-second-btn-wrap {
+      text-align: center;
+      margin: 40px 0 20px;
+    }
+    .jump-second-btn {
+      padding: 14px 36px;
+      font-size: 18px;
+      background: rgba(182, 40, 107, 0.35);
+    }
+    .jump-second-btn:hover {
+      transform: translateY(-5px);
+      background: rgba(182, 40, 107, 0.48);
+      box-shadow: 0 10px 25px rgba(182,40,107,0.25);
+    }
+
+    /* ========== 二级页面遮罩 & 过渡动画【核心优化】 ========== */
+    .second-layer-mask {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, backdrop-filter 0.5s ease;
+      overflow-y: auto;
+      padding: 30px 15px;
+    }
+    .second-layer-mask.show {
+      opacity: 1;
+      pointer-events: auto;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .second-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 25px;
+      border-radius: 30px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      background: rgba(255,240,248,0.32);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-deep);
+      /* 入场：从缩小+上浮+透明 到正常 */
+      transform: scale(0.82) translateY(40px);
+      opacity: 0;
+      transition: 
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease;
+    }
+    .second-layer-mask.show .second-container {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* 返回按钮 */
+    .back-main-btn {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 10000;
+      padding: 11px 20px;
+      font-size: 15px;
+      background: rgba(182, 40, 107, 0.33);
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+    .second-layer-mask.show .back-main-btn {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .back-main-btn:hover {
+      transform: translateY(-3px);
+      background: rgba(182, 40, 107, 0.45);
+    }
+
+    /* 二级页面图片 */
+    .second-photo {
+      width: 100%;
+      border-radius: 24px;
+      margin: 30px 0;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 30px rgba(182,40,107,0.12);
+      transition: transform 0.4s ease;
+    }
+    .second-photo:hover {
+      transform: scale(1.02);
+    }
+
+    .second-container h2 {
+      text-align: center;
+      color: var(--main-color);
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    .second-text-block p {
+      font-size: 17px;
+      line-height: 2.0;
+      color: #2c2c2e;
+      margin-bottom: 16px;
+    }
+
+    /* ========== 视频全屏层 动画优化 ========== */
+    .video-full-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+      z-index: 10001;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .video-full-wrap.active {
+      display: flex;
+      opacity: 1;
+      transform: scale(1);
+    }
+    .video-full-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* 视频退出按钮 */
+    .video-exit-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      padding: 10px 20px;
+      font-size: 15px;
+      background: rgba(182, 40, 107, 0.6);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.35s ease 0.2s;
+    }
+    .video-full-wrap.active .video-exit-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .video-exit-btn:hover {
+      background: rgba(182, 40, 107, 0.8);
+    }
+
+    /* ========== 移动端适配 ========== */
+    @media (max-width: 767px) {
+      .container {
+        padding: 30px 15px;
+      }
+      .header {
+        padding: 18px 12px;
+        margin-bottom: 40px;
+      }
+      .header h1 {
+        font-size: 32px;
+        letter-spacing: 3px;
+      }
+      .header p {
+        font-size: 16px;
+      }
+
+      .card {
+        padding: 26px 20px;
+        margin-bottom: 26px;
+        border-radius: 22px;
+      }
+      .card h2 {
+        font-size: 22px;
+        margin-bottom: 18px;
+      }
+      .card p {
+        font-size: 15px;
+        line-height: 1.85;
+      }
+
+      .countdown-box {
+        gap: 10px;
+      }
+      .time-item {
+        width: 70px;
+        height: 82px;
+      }
+      .time-num {
+        font-size: 26px;
+      }
+      .time-text {
+        font-size: 12px;
+      }
+
+      .photo-wall {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .photo-wall img {
+        height: auto;
+        max-height: 220px;
+      }
+
+      .couple-pic-full {
+        margin: 18px 0;
+      }
+
+      .timeline-item {
+        padding-left: 20px;
+        margin-bottom: 22px;
+      }
+      .timeline-item h4 {
+        font-size: 17px;
+      }
+
+      .love-text {
+        padding: 20px 16px;
+      }
+
+      .end-sign {
+        font-size: 16px;
+      }
+      .cursor-glow {
+        display: none;
+      }
+
+      .audio-float-btn {
+        top: 16px;
+        right: 16px;
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+      .back-main-btn {
+        top: 16px;
+        left: 16px;
+        padding: 9px 14px;
+        font-size: 13px;
+      }
+      .second-container {
+        padding: 25px 18px;
+      }
+      .video-exit-btn {
+        top: 16px;
+        right: 16px;
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="audio-float-btn" id="audioCtrlBtn">⏸ 暂停音乐</button>
+
+  <div class="cursor-glow"></div>
+  <div class="shimmer"></div>
+  <div class="loading" id="loading">
+    <div class="loading-circle"></div>
+    <div class="loading-text">正在加载专属浪漫...</div>
+  </div>
+
+  <div id="starBox"></div>
+  <div id="petalBox"></div>
+
+  <div class="container" id="mainContainer">
+    <div class="header">
+      <h1>Happy Birthday</h1>
+      <p>致解婷涵｜岁岁年年，万物甘甜，唯独偏爱你</p>
+    </div>
+
+    <div class="card">
+      <h2>2026年16岁生日倒计时</h2>
+      <p style="text-align:center;">生日：农历七月廿六（公历2026年09月07日，今年年满16周岁）</p>
+      <div class="countdown-wrap">
+        <div class="countdown-box">
+          <div class="time-item"><div class="time-num" id="day">00</div><div class="time-text">天</div></div>
+          <div class="time-item"><div class="time-num" id="hour">00</div><div class="time-text">时</div></div>
+          <div class="time-item"><div class="time-num" id="min">00</div><div class="time-text">分</div></div>
+          <div class="time-item"><div class="time-num" id="sec">00</div><div class="time-text">秒</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img class="couple-pic-full" src="cartoon1.jpg" alt="专属情侣配图">
+    </div>
+
+    <div class="card">
+      <h2>写给我最爱的解婷涵</h2>
+      <p>时间真的过得好快，又陪你走完了一整年的春夏秋冬。</p>
+      <p>这一年里，有开心、有感动、有细碎的温柔，也有平平淡淡的日常，但只要身边的人是你，所有的普通日子都变得闪闪发光。</p>
+      <p>我从来没有觉得遇见谁是幸运，但遇见你之后，我终于明白，原来人世间最好的运气，就是在茫茫人海中，刚好遇见解婷涵、刚好喜欢你、刚好可以一直陪着你。</p>
+      <p>你不用成为更厉害的大人，你只需要永远做我的小朋友，任性可爱、无忧无虑、被我永远偏爱和守护。</p>
+      <p>往后漫长岁月，春夏秋冬四季轮回，我不想错过你的每一次生日，不想缺席你人生里任何一个重要时刻。</p>
+      <p>开心的事我陪你分享，难过的情绪我替你分担，疲惫的时候我的肩膀永远可以依靠，委屈的时候我永远站在你的身前。</p>
+    </div>
+
+    <div class="card">
+      <h2>解婷涵的温柔瞬间</h2>
+      <p>每一张照片，都是属于我们独一无二的记忆，定格瞬间，留存岁岁年年的爱意陪伴。</p>
+      <div class="photo-wall">
+        <div class="photo-box"><img src="pic1.jpg" alt="认真看书的解婷涵"></div>
+        <div class="photo-box"><img src="pic2.png" alt="抓拍瞬间的解婷涵"></div>
+      </div>
+      <p style="margin-top:20px;">镜头定格下来的不只是画面，是我藏不住的心动，是每次望向你的时候，眼底不自觉泛起的温柔。哪怕只是随手抓拍的一瞬，在我眼里也是无可替代的风景。</p>
+    </div>
+
+    <div class="card">
+      <img class="couple-pic-full" src="cartoon2.jpg" alt="专属字母卡通图">
+    </div>
+
+    <div class="card">
+      <h2>属于我和解婷涵的专属时光</h2>
+      <div class="timeline-item">
+        <h4>初见之时</h4>
+        <p>第一次见到解婷涵的时候，就觉得这个女孩子温柔又干净，让人忍不住想要靠近。那时候我还不知道，你会成为我往后余生最惦记、最偏爱、最舍不得的人。</p>
+      </div>
+      <div class="timeline-item">
+        <h4>相识相伴</h4>
+        <p>慢慢熟悉、慢慢了解、慢慢依赖，我们从陌生到熟悉，从普通到特殊，解婷涵一点点走进我的生活，填满了我所有的空白和温柔。</p>
+      </div>
+      <div class="timeline-item">
+        <h4>岁岁相守</h4>
+        <p>现在的我，只想好好陪解婷涵，一年又一年，度过每一个春夏秋冬，过完每一个生日，把所有的温柔、耐心和偏爱，全部都给你。</p>
+      </div>
+      <p style="margin-top:24px;">相遇本就是难得的缘分，相伴更是来之不易。我格外珍惜和你相处的每一分每一秒，不奢求轰轰烈烈的故事，只愿细水长流，朝夕相伴。</p>
+    </div>
+
+    <div class="card">
+      <h2>送给解婷涵的满满心意与祝福</h2>
+      <div class="love-text">
+        <p>亲爱的解婷涵：</p>
+        <p>新的一岁，愿你平安喜乐，万事顺遂。</p>
+        <p>愿你眼里永远有星光，心中永远有温柔，生活永远有惊喜。</p>
+        <p>愿你不用负重前行，不用故作坚强，在我这里，你可以永远放松、永远被爱、永远做最真实的自己。</p>
+        <p>别人祝你岁岁平安，我只祝你岁岁有我。</p>
+        <p>不管未来是什么样子，不管路途是晴是雨，我都会站在你身边，护你周全、陪你到底。</p>
+        <p>解婷涵，你是我明目张胆的偏爱，是我众所周知的喜欢，是我这辈子最想珍惜、最不想错过的宝藏。</p>
+      </div>
+      <div class="bless-scroll">
+        <p>✨ 愿解婷涵永远漂亮、永远可爱、永远被温柔以待</p>
+        <p>✨ 愿你想要的都得到，得不到的都释怀</p>
+        <p>✨ 愿你的生活温暖顺心，所有美好如期而至</p>
+        <p>✨ 往后余生，风雨同舟，我永远爱解婷涵</p>
+      </div>
+      <p style="margin-top:22px;text-align:center;">愿新的一岁，烦恼通通消散，好运接踵而至，每一天都自在舒心，被世界温柔相拥。</p>
+    </div>
+
+    <div class="card">
+      <h2>想对你说的心里话</h2>
+      <p>很多话平时不好意思亲口讲出口，借着这次生日，全部说给你听。</p>
+      <p>我不会说多么华丽的甜言蜜语，也不懂浪漫的套路，但我愿意用长久的陪伴，代替所有一时兴起的情话。</p>
+      <p>不用刻意迎合任何人，不用勉强自己变得成熟懂事，在我面前，你可以任性撒娇，可以脆弱爱哭，可以保留所有少女心。</p>
+      <p>未来长路漫漫，我会牵着你的手慢慢走，看遍四季风景，尝遍人间烟火，年年今日，我都在。</p>
+      <p>邓紫棋的《唯一》循环播放，这首歌送给独一无二的你，你就是我此生认定的唯一，无可替代，无人可比。</p>
+    </div>
+
+    <div class="card">
+      <h2>我对解婷涵的专属承诺</h2>
+      <p>我不会说多么华丽的情话，但我会用行动陪你一年又一年。</p>
+      <p>我会陪解婷涵过每一个生日，陪你看每一场风景，陪你吃每一顿饭，陪你度过平凡又浪漫的每一天。</p>
+      <p>在你开心的时候，我陪你分享喜悦；在你难过的时候，我做你的靠山；在你疲惫的时候，我做你的港湾。</p>
+      <p>全世界都劝你长大，而我永远宠解婷涵像个小孩。</p>
+      <p>喜欢你，不是一时兴起，是深思熟虑，是来日方长，是此生不渝。</p>
+      <div class="end-sign">—— 永远偏爱解婷涵的我</div>
+    </div>
+
+    <div class="card">
+      <h2>我们携手相伴的时光</h2>
+      <p style="text-align:center;">相恋起始日：2023年10月27日</p>
+      <div class="countdown-wrap">
+        <div class="countdown-box">
+          <div class="time-item"><div class="time-num" id="loveDay">0</div><div class="time-text">相恋天数</div></div>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:20px;">从相遇心动到朝夕相伴，每一天都格外珍贵，未来还有无数个日夜，我依旧陪在你身旁。</p>
+    </div>
+
+    <div class="card">
+      <h2>距离你的17岁生日还有</h2>
+      <p style="text-align:center;">2027年09月07日，正式迎来十七岁崭新青春篇章</p>
+      <div class="countdown-wrap">
+        <div class="countdown-box">
+          <div class="time-item"><div class="time-num" id="birth17Day">00</div><div class="time-text">天</div></div>
+          <div class="time-item"><div class="time-num" id="birth17Hour">00</div><div class="time-text">时</div></div>
+          <div class="time-item"><div class="time-num" id="birth17Min">00</div><div class="time-text">分</div></div>
+          <div class="time-item"><div class="time-num" id="birth17Sec">00</div><div class="time-text">秒</div></div>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:20px;">静待明年十七岁如约而至，我依旧守在你身边，见证你的每一段闪光青春旅程。</p>
+    </div>
+
+    <div class="jump-second-btn-wrap">
+      <button class="jump-second-btn" id="openSecondBtn">查看专属回忆相册</button>
+    </div>
+  </div>
+
+  <!-- 二级页面弹窗 -->
+  <div class="second-layer-mask" id="secondMask">
+    <button class="back-main-btn" id="backMainBtn">← 返回主页</button>
+    <div class="second-container">
+      <h2>定格一瞬，珍藏心动时刻</h2>
+      <img src="second_photo.jpg" alt="专属抓拍回忆照片" class="second-photo">
+      <div class="second-text-block">
+        <p>偶然抓拍的这一幕，哪怕画面稍稍晃动，也藏着不经意间的欢喜。</p>
+        <p>街边绿树、人行道、路过的街景，寻常的路边日常，因为身边是你，普通的风景也被赋予了独属于我们的意义。</p>
+        <p>不需要刻意摆好姿势，不用精心调整角度，随手按下快门的瞬间，自然松弛的模样，就是我眼里最真实、最动人的你。</p>
+        <p>时间会往前走，街道的树会四季更迭，行人来来往往，但这一瞬间的笑意，会永久留存下来。</p>
+        <p>往后还会走过无数条街道，拍下无数张合照，每一次定格，都是我们感情路上一枚温柔的印记。</p>
+        <p>人海茫茫有幸相遇，长路漫漫有幸相伴，往后每一个朝夕，我都会好好珍藏与你的每一个细碎瞬间。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 视频全屏播放层 -->
+  <div class="video-full-wrap" id="videoWrap">
+    <button class="video-exit-btn" id="videoExitBtn">退出播放</button>
+    <video id="myVideo" src="video.mp4" preload="auto"></video>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+  
+
+  <script>
+    const audio = document.getElementById("bgMusic");
+    const audioBtn = document.getElementById("audioCtrlBtn");
+    const myVideo = document.getElementById("myVideo");
+    const videoWrap = document.getElementById("videoWrap");
+    const videoExitBtn = document.getElementById("videoExitBtn");
+    const mainContainer = document.getElementById("mainContainer");
+    const openBtn = document.getElementById('openSecondBtn');
+    const backBtn = document.getElementById('backMainBtn');
+    const mask = document.getElementById('secondMask');
+
+    let isMusicPlaying = true;
+
+    // 更新音乐按钮文字
+    function updateMusicBtn() {
+      audioBtn.textContent = isMusicPlaying ? "⏸ 暂停音乐" : "▶ 播放音乐";
+    }
+
+    // 音乐开关
+    audioBtn.addEventListener("click", () => {
+      if (isMusicPlaying) {
+        audio.pause();
+      } else {
+        audio.play().catch(() => {});
+      }
+      isMusicPlaying = !isMusicPlaying;
+      updateMusicBtn();
+    });
+
+    // 关闭视频、恢复状态
+    function closeVideo() {
+      videoWrap.classList.remove("active");
+      myVideo.pause();
+      myVideo.currentTime = 0;
+      // 恢复背景音乐
+      if (!isMusicPlaying) {
+        audio.play().catch(() => {});
+        isMusicPlaying = true;
+        updateMusicBtn();
+      }
+    }
+
+    // 视频退出按钮
+    videoExitBtn.addEventListener('click', closeVideo);
+    // 视频播放完毕自动关闭
+    myVideo.addEventListener('ended', closeVideo);
+
+    // 打开二级页面
+    openBtn.addEventListener('click', () => {
+      mask.classList.add('show');
+      mainContainer.classList.add('page-blur');
+      // 3秒后自动播放全屏视频
+      setTimeout(() => {
+        videoWrap.classList.add("active");
+        myVideo.play().catch(() => {});
+        // 暂停音乐
+        if (isMusicPlaying) {
+          audio.pause();
+          isMusicPlaying = false;
+          updateMusicBtn();
+        }
+      }, 3000);
+    });
+
+    // 返回主页面
+    backBtn.addEventListener('click', () => {
+      mask.classList.remove('show');
+      mainContainer.classList.remove('page-blur');
+      // 同时关闭视频
+      closeVideo();
+    });
+
+    // 点击遮罩空白处关闭二级页
+    mask.addEventListener('click', (e) => {
+      if (e.target === mask) {
+        mask.classList.remove('show');
+        mainContainer.classList.remove('page-blur');
+        closeVideo();
+      }
+    });
+
+    window.onload = function () {
+      // 加载动画 1.3秒后自动消失
+      setTimeout(() => {
+        const loading = document.getElementById("loading");
+        loading.classList.add("hide-anim");
+        setTimeout(() => loading.style.display = "none", 1000);
+
+        // 自动播放背景音乐（即使文件不存在也不会卡死）
+        audio.play().then(() => {
+          isMusicPlaying = true;
+          updateMusicBtn();
+        }).catch(() => {
+          isMusicPlaying = false;
+          updateMusicBtn();
+        });
+      }, 1300);
+
+      // 卡片渐入观察器
+      const cards = document.querySelectorAll('.card');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('active');
+        });
+      }, { threshold: 0.12 });
+      cards.forEach(card => observer.observe(card));
+    };
+
+    // 鼠标跟随柔光
+    const glow = document.querySelector('.cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+      glow.style.opacity = '1';
+    });
+    document.body.addEventListener('mouseleave', () => {
+      glow.style.opacity = '0';
+    });
+
+    // 星光粒子
+    function createStar() {
+      const star = document.createElement("div");
+      star.className = "star";
+      star.style.left = Math.random() * 100 + "vw";
+      const dura = Math.random() * 13 + 7;
+      star.style.animationDuration = dura + "s";
+      document.getElementById("starBox").appendChild(star);
+      setTimeout(() => star.remove(), dura * 1000);
+    }
+    setInterval(createStar, 420);
+
+    // 花瓣飘落
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.innerHTML = "❀";
+      petal.className = "petal";
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.fontSize = Math.random() * 16 + 11 + "px";
+      const time = Math.random() * 11 + 7;
+      petal.style.animationDuration = time + "s";
+      document.getElementById("petalBox").appendChild(petal);
+      setTimeout(() => petal.remove(), time * 1000);
+    }
+    setInterval(createPetal, 280);
+
+    // 16岁生日倒计时
+    function countDownBirth() {
+      const target = new Date("2026-09-07 00:00:00");
+      const now = new Date();
+      let diff = target - now;
+      if (diff <= 0) {
+        document.getElementById("day").textContent = "00";
+        document.getElementById("hour").textContent = "00";
+        document.getElementById("min").textContent = "00";
+        document.getElementById("sec").textContent = "00";
+        return;
+      }
+      let day = Math.floor(diff / (1000 * 60 * 60 * 24));
+      let hour = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      let minute = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      let second = Math.floor((diff % (1000 * 60)) / 1000);
+      day = String(day).padStart(2, '0');
+      hour = String(hour).padStart(2, '0');
+      minute = String(minute).padStart(2, '0');
+      second = String(second).padStart(2, '0');
+      document.getElementById("day").textContent = day;
+      document.getElementById("hour").textContent = hour;
+      document.getElementById("min").textContent = minute;
+      document.getElementById("sec").textContent = second;
+    }
+    setInterval(countDownBirth, 1000);
+
+    // 17岁生日倒计时
+    function countDown17Birth() {
+      const target = new Date("2027-09-07 00:00:00");
+      const now = new Date();
+      let diff = target - now;
+      if (diff <= 0) {
+        document.getElementById("birth17Day").textContent = "00";
+        document.getElementById("birth17Hour").textContent = "00";
+        document.getElementById("birth17Min").textContent = "00";
+        document.getElementById("birth17Sec").textContent = "00";
+        return;
+      }
+      let day = Math.floor(diff / (1000 * 60 * 60 * 24));
+      let hour = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      let minute = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      let second = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById("birth17Day").textContent = String(day).padStart(2, '0');
+      document.getElementById("birth17Hour").textContent = String(hour).padStart(2, '0');
+      document.getElementById("birth17Min").textContent = String(minute).padStart(2, '0');
+      document.getElementById("birth17Sec").textContent = String(second).padStart(2, '0');
+    }
+    setInterval(countDown17Birth, 1000);
+
+    // 相恋天数
+    function calcLoveDays() {
+      const start = new Date("2023-10-27");
+      const now = new Date();
+      let diffMs = now - start;
+      let days = Math.floor(diffMs / (1000*60*60*24));
+      document.getElementById("loveDay").textContent = days;
+    }
+    calcLoveDays();
+    setInterval(calcLoveDays, 1000*60*60);
+  </script>
+</body>
+</html>
